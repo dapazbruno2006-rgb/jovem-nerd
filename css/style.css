@@ -49,7 +49,9 @@ body {
    ========================================================= */
 
 header {
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 100;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1457,6 +1459,172 @@ html[data-tema="claro"] .card-recomendado {
 
 .ver-mais:hover {
     text-decoration: underline;
+}
+
+/* =========================================================
+   MENU DO HAMBÚRGUER - painel criado por js/menu.js
+   Abre embaixo do cabeçalho fixo, com as três colunas.
+   ========================================================= */
+
+html.menu-aberto {
+    overflow: hidden;
+}
+
+/* Hambúrguer vira "X FECHAR" enquanto o menu está aberto */
+
+.menubutton .fechar-x {
+    display: none;
+    position: relative;
+    width: 24px;
+    height: 24px;
+}
+
+.menubutton .fechar-x::before,
+.menubutton .fechar-x::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 26px;
+    height: 3px;
+    border-radius: 2px;
+    background: #ffffff;
+}
+
+.menubutton .fechar-x::before {
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.menubutton .fechar-x::after {
+    transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+html.menu-aberto .menubutton .hamburger {
+    display: none;
+}
+
+html.menu-aberto .menubutton .fechar-x {
+    display: block;
+}
+
+/* Painel */
+
+.menu-painel {
+    position: fixed;
+    top: 82px; /* o JS ajusta para a altura real do cabeçalho */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 90;
+    overflow-y: auto;
+    background: #282828;
+    color: white;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.menu-painel.aberto {
+    opacity: 1;
+    visibility: visible;
+}
+
+.menu-colunas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.menu-podcasts { --cor: var(--azul-podcast); }
+.menu-noticias-grupo { --cor: var(--verde); }
+.menu-videos { --cor: var(--laranja); }
+
+.menu-aba {
+    display: block;
+    padding: 18px 10px 14px;
+    border-bottom: 4px solid var(--cor);
+    color: var(--cor);
+    font-family: "Oswald", sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.menu-lista {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(var(--linhas), auto);
+    gap: 18px 16px;
+    padding: 28px 16px 40px;
+    list-style: none;
+}
+
+.menu-lista a {
+    display: block;
+    padding: 4px 0 4px 12px;
+    border-left: 3px solid var(--cor);
+    color: white;
+    font-family: "Oswald", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.menu-lista a:hover {
+    color: var(--cor);
+}
+
+@media (max-width: 900px) {
+    .menu-colunas {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-aba {
+        padding-left: 20px;
+        text-align: left;
+    }
+
+    .menu-lista {
+        padding: 22px 20px 26px;
+    }
+}
+
+@media (max-width: 480px) {
+    .menu-lista {
+        grid-auto-flow: row;
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+    }
+}
+
+/* ---- Ajustes das páginas de listagem ---- */
+
+/* Breadcrumb escrito com <nav>: anula as regras gerais da tag nav */
+nav.breadcrumb {
+    justify-content: flex-start;
+    align-items: center;
+    height: auto;
+    background: none;
+}
+
+.btn-carregar-mais-nerdoffice {
+    display: block;
+    margin: 28px auto 0;
+    padding: 12px 28px;
+    border: 2px solid var(--azul-podcast);
+    border-radius: 8px;
+    background: none;
+    color: var(--azul-podcast);
+    font-family: "Oswald", sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-carregar-mais-nerdoffice:hover {
+    background: var(--azul-podcast);
+    color: white;
 }
 
 /* =========================================================
