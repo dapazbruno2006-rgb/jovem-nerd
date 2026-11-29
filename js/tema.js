@@ -1,3 +1,11 @@
+/* Tema claro/escuro compartilhado por todas as páginas.
+   Padrão do site: escuro. A escolha fica salva no navegador (localStorage)
+   e vale para todas as páginas. Para o padrão ser claro, troque "escuro"
+   por "claro" na constante PADRAO.
+
+   O botão .lua pode ter uma <img> (meia-lua.png / sol.svg, na mesma pasta)
+   ou apenas texto (☾ / ☀). */
+
 (function () {
     var CHAVE = "tema-jovemnerd";
     var PADRAO = "escuro";
@@ -16,15 +24,20 @@
         var botao = document.querySelector(".lua");
         if (!botao) return;
 
+        var img = botao.querySelector("img");
+        var pasta = img ? img.getAttribute("src").replace(/[^\/]+$/, "") : "";
+
         function atualizarBotao() {
-  if (raiz.getAttribute("data-tema") === "escuro") {
-    botao.textContent = "☀";
-    botao.setAttribute("aria-label", "Mudar para tema claro");
-  } else {
-    botao.innerHTML = '<img src="../img/meia-lua.png" alt="">';
-    botao.setAttribute("aria-label", "Mudar para tema escuro");
-  }
-}
+            var escuro = raiz.getAttribute("data-tema") === "escuro";
+            botao.setAttribute("aria-label", escuro ? "Mudar para tema claro" : "Mudar para tema escuro");
+
+            if (img) {
+                // No tema escuro mostra o sol (vai para o claro); no claro mostra a lua
+                img.setAttribute("src", pasta + (escuro ? "sol.svg" : "meia-lua.png"));
+            } else {
+                botao.textContent = escuro ? "☀" : "☾";
+            }
+        }
 
         botao.addEventListener("click", function () {
             var novo = raiz.getAttribute("data-tema") === "escuro" ? "claro" : "escuro";

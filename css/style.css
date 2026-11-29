@@ -1075,3 +1075,622 @@ html[data-tema="claro"] .card-recomendado {
 .pagina {
     min-height: 60vh;
 }
+
+/* =========================================================
+   PÁGINAS DE LISTAGEM
+   (NerdOffice, NerdCast, NerdCast RPG, Séries, TV e Streaming)
+   Cores de texto herdam do tema (.pagina); textos secundários usam opacity.
+   ========================================================= */
+
+.pagina.nerdoffice-pagina {
+    width: 82%;
+    max-width: 1400px;
+    margin-bottom: 40px;
+    padding: 25px 30px 40px;
+    border-radius: 12px;
+}
+
+/* ---- Barra de programas / categorias ---- */
+
+.barra-programas {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.lista-programas {
+    display: flex;
+    flex: 1;
+    gap: 25px;
+    list-style: none;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.lista-programas::-webkit-scrollbar {
+    display: none;
+}
+
+.lista-programas a {
+    display: block;
+    padding-bottom: 8px;
+    border-bottom: 3px solid transparent;
+    font-family: "Oswald", sans-serif;
+    font-size: 16px;
+    white-space: nowrap;
+}
+
+.lista-programas a:hover,
+.lista-programas a.ativo {
+    color: var(--azul-podcast);
+    border-color: var(--azul-podcast);
+}
+
+.barra-acoes {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.barra-acoes .btn-busca {
+    width: 40px;
+    height: 40px;
+    color: inherit;
+    font-size: 24px;
+}
+
+.btn-filtrar {
+    height: 40px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 8px;
+    background: var(--azul);
+    color: white;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.nerdoffice-conteudo .breadcrumb {
+    margin: 22px 0 12px;
+}
+
+.titulo-nerdoffice {
+    margin-bottom: 20px;
+    color: var(--azul-podcast);
+    font-family: "Oswald", sans-serif;
+    font-size: 36px;
+    font-weight: 500;
+}
+
+/* ---- Carrossel ---- */
+
+.carrossel-nerdoffice {
+    position: relative;
+    height: 420px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+}
+
+.slide-nerdoffice {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+}
+
+.slide-nerdoffice.ativo {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.slide-imagem-nerdoffice {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.slide-imagem-nerdoffice img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.slide-texto-nerdoffice {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 80px 30px 28px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0));
+    color: white;
+    pointer-events: none;
+}
+
+.slide-texto-nerdoffice > span {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 4px;
+    background: var(--azul-podcast);
+    font-family: "Oswald", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.slide-texto-nerdoffice h2 {
+    margin: 10px 0 6px;
+    font-family: "Oswald", sans-serif;
+    font-size: 1.9rem;
+    line-height: 1.2;
+}
+
+.slide-texto-nerdoffice p {
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+.slide-texto-nerdoffice .meta-nerdoffice {
+    margin-top: 10px;
+    opacity: 0.85;
+}
+
+.bolinhas-nerdoffice {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px 0 28px;
+}
+
+.bolinha-nerdoffice {
+    width: 12px;
+    height: 12px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: #888;
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+.bolinha-nerdoffice.ativa {
+    width: 30px;
+    background: var(--azul-podcast);
+}
+
+/* ---- Grade de cards ---- */
+
+.grade-nerdoffice {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 24px;
+}
+
+.card-nerdoffice {
+    display: flex;
+    flex-direction: column;
+}
+
+.card-imagem-nerdoffice {
+    display: block;
+}
+
+.card-imagem-nerdoffice img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.tag-nerdoffice {
+    margin-top: 12px;
+    color: var(--azul-podcast);
+    font-family: "Oswald", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.card-nerdoffice h3 {
+    margin: 6px 0;
+    font-size: 17px;
+    line-height: 1.3;
+}
+
+.card-nerdoffice p {
+    opacity: 0.8;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.meta-nerdoffice {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-top: 8px;
+    opacity: 0.7;
+    font-size: 12px;
+}
+
+.card-nerdoffice h3 a:hover,
+.episodio-nerdoffice h3 a:hover,
+.assistido-nerdoffice h4 a:hover {
+    color: var(--azul-podcast);
+}
+
+/* ---- Lista de episódios + lateral ---- */
+
+.duas-colunas-nerdoffice {
+    display: grid;
+    grid-template-columns: 2.3fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+    align-items: start;
+}
+
+.subtitulo-nerdoffice,
+.mais-assistidos-nerdoffice h2 {
+    margin-bottom: 8px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--azul-podcast);
+    color: var(--azul-podcast);
+    font-family: "Oswald", sans-serif;
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.episodio-nerdoffice {
+    display: flex;
+    gap: 22px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.episodio-imagem-nerdoffice {
+    flex-shrink: 0;
+    width: 280px;
+}
+
+.episodio-imagem-nerdoffice img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.episodio-texto-nerdoffice {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.episodio-texto-nerdoffice > span {
+    color: var(--azul-podcast);
+    font-family: "Oswald", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.episodio-texto-nerdoffice h3 {
+    margin: 6px 0;
+    font-size: 18px;
+    line-height: 1.3;
+}
+
+.episodio-texto-nerdoffice p {
+    opacity: 0.8;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.assistido-nerdoffice {
+    display: flex;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+.assistido-nerdoffice > a {
+    flex-shrink: 0;
+}
+
+.assistido-nerdoffice img {
+    display: block;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.assistido-nerdoffice > div {
+    flex: 1;
+}
+
+.assistido-nerdoffice > div > span {
+    color: var(--azul-podcast);
+    font-family: "Oswald", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.assistido-nerdoffice h4 {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+/* =========================================================
+   HOME: seções (reaproveitam os cards das páginas de listagem)
+   ========================================================= */
+
+.secao-home {
+    padding: 10px 20px 24px;
+}
+
+.secao-home .subtitulo-nerdoffice {
+    margin-bottom: 18px;
+}
+
+.secao-home .grade-nerdoffice {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.lista-assistidos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 0 30px;
+}
+
+.ver-mais {
+    display: inline-block;
+    margin-top: 18px;
+    color: var(--azul-podcast);
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+}
+
+.ver-mais:hover {
+    text-decoration: underline;
+}
+
+/* =========================================================
+   RESPONSIVO (celular e tablet)
+   Só sobrescreve o que precisa mudar em telas menores.
+   Deve ficar sempre no FINAL do arquivo.
+   ========================================================= */
+
+/* ---------- Tablet e celular grande (até 900px) ---------- */
+
+@media (max-width: 900px) {
+
+    /* Home */
+    .pagina {
+        width: 94%;
+        margin-top: 20px;
+    }
+
+    .destaques {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        gap: 16px;
+        padding: 14px;
+    }
+
+    .card-grande {
+        grid-row: auto;
+        height: 300px;
+    }
+
+    .card-pequeno {
+        height: 180px;
+    }
+
+    .card-texto h2 {
+        font-size: 1.3rem;
+    }
+
+    .ultimas-noticias {
+        padding: 14px;
+    }
+
+    /* Busca */
+    .menu-noticias {
+        width: 94%;
+    }
+
+    .container-busca {
+        width: 94%;
+        padding: 18px;
+    }
+
+    .conteudo-busca {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .painel-filtros {
+        grid-template-columns: 1fr;
+    }
+
+    .item-resultado img {
+        width: 220px;
+        height: 140px;
+    }
+
+    /* Footer */
+    .redes-footer {
+        gap: 20px;
+    }
+
+    .links-footer {
+        gap: 25px 10px;
+        padding: 20px 15px 0;
+    }
+
+    .links-footer > div {
+        width: 45%;
+    }
+}
+
+/* ---------- Celular (até 600px) ---------- */
+
+@media (max-width: 600px) {
+
+    /* Cabeçalho */
+    header {
+        padding: 10px 12px;
+    }
+
+    header img {
+        height: 42px;
+    }
+
+    .menubutton {
+        left: 12px;
+    }
+
+    .menu-texto {
+        display: none;
+    }
+
+    .icones {
+        right: 12px;
+        gap: 5px;
+    }
+
+    nav {
+        height: 2.6rem;
+        font-size: 0.9rem;
+    }
+
+    /* Home */
+    .card-grande {
+        height: 260px;
+    }
+
+    .card-texto {
+        padding: 14px;
+    }
+
+    .card-texto h2 {
+        font-size: 1.1rem;
+    }
+
+    /* Busca */
+    .container-busca {
+        padding: 14px;
+    }
+
+    .item-resultado {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .item-resultado img {
+        width: 100%;
+        height: 190px;
+    }
+
+    .fim-resultados {
+        font-size: 15px;
+        line-height: 1.8;
+        text-align: left;
+    }
+
+    /* Footer */
+    .redes-footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .jovemnerd-redes,
+    .azaghal-redes {
+        border-right: none;
+        padding-right: 0;
+    }
+
+    .links-footer > div {
+        width: 100%;
+    }
+}
+
+
+/* ---- Páginas de listagem em telas menores ---- */
+
+@media (max-width: 900px) {
+    .pagina.nerdoffice-pagina {
+        width: 94%;
+        padding: 16px;
+    }
+
+    .carrossel-nerdoffice {
+        height: 320px;
+    }
+
+    .slide-texto-nerdoffice h2 {
+        font-size: 1.4rem;
+    }
+
+    .duas-colunas-nerdoffice {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .episodio-imagem-nerdoffice {
+        width: 210px;
+    }
+
+    .episodio-imagem-nerdoffice img {
+        height: 130px;
+    }
+}
+
+@media (max-width: 600px) {
+    .carrossel-nerdoffice {
+        height: 230px;
+    }
+
+    .slide-texto-nerdoffice {
+        padding: 50px 14px 14px;
+    }
+
+    .slide-texto-nerdoffice h2 {
+        font-size: 1.05rem;
+    }
+
+    .slide-texto-nerdoffice p {
+        display: none;
+    }
+
+    .titulo-nerdoffice {
+        font-size: 28px;
+    }
+
+    .barra-programas {
+        gap: 8px;
+    }
+
+    .barra-acoes .seta {
+        display: none;
+    }
+
+    .episodio-nerdoffice {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .episodio-imagem-nerdoffice {
+        width: 100%;
+    }
+
+    .episodio-imagem-nerdoffice img {
+        height: 190px;
+    }
+}
